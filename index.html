@@ -230,6 +230,22 @@
       padding: 4px;
       margin: 0
     }
+
+    .donate {
+      text-align: center;
+      margin-top: 26px
+    }
+
+    .donate p {
+      margin: 4px 0
+    }
+
+    .donate .num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--pri);
+      letter-spacing: .5px
+    }
   </style>
 </head>
 
@@ -238,6 +254,11 @@
     <div class="gift">🎁</div>
     <h1>Amigo Secreto</h1>
     <div id="app"></div>
+    <div class="card donate">
+      <p>☕ ¿Te gustó? ¡Apoyá este proyecto!</p>
+      <p class="num">SINPE Móvil: 8699-1656</p>
+      <p class="sub" style="margin:4px 0 0">A nombre de Greivin · Gracias · GmsTecno </p>
+    </div>
   </main>
   <script>
     function decode() {
@@ -275,12 +296,12 @@
     function viewCreate() {
       app.innerHTML = '';
       app.append($('<p class="sub">Creá tu sorteo en 1 minuto y compartí el enlace por WhatsApp 📲</p>'));
-      const c = $(`<div class="card">
+      const c = $(`<div><div class="card">
     <label for="names">Participantes (uno por línea, incluí a los menores)</label>
-    <textarea id="names" placeholder="Cristina&#10;Melita&#10;Hanna&#10;Greivin"></textarea>
+    <textarea id="names" placeholder="Cristina&#10;Hanna&#10;Melita&#10;Greivin"></textarea>
     <div class="err" id="err"></div>
     <button id="go">🎲 Crear sorteo y generar enlace</button>
-  </div><div id="out"></div>`);
+  </div><div id="out"></div></div>`);
       app.append(c);
       c.querySelector('#go').onclick = () => {
         const err = c.querySelector('#err'), out = c.querySelector('#out');
@@ -308,8 +329,8 @@
     function viewDraw() {
       app.innerHTML = '';
       const map = draw(STATE.names, STATE.seed);
-      app.append($('<p class="sub">Escribí tu nombre y descubrí a quién le toca tu regalo 🤫</p>'));
-      const c = $(`<div class="card">
+      app.append($('<p class="sub">Escribí tu nombre y descubrí a quién le toca tu regalo 🤐</p>'));
+      const c = $(`<div><div class="card">
     <label for="me">¿Cómo te llamás?</label>
     <input type="text" id="me" placeholder="Tu nombre" autocomplete="off">
     <label class="chk"><input type="checkbox" id="hasKid"> Tengo un niño o niña sin dispositivo 🧒</label>
@@ -319,7 +340,7 @@
     </div>
     <div class="err" id="err"></div>
     <button id="go">✨ Descubrir mi amigo secreto</button>
-  </div><div id="out"></div>`);
+  </div><div id="out"></div></div>`);
       app.append(c);
       const kids = c.querySelector('#kids');
       c.querySelector('#hasKid').onchange = (e) => { kids.hidden = !e.target.checked; };
