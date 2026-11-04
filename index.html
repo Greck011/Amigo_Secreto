@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amigo Secreto 🤐</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg1: #ffe3ec;
+      --bg2: #fff4d6;
+      --card: #ffffff;
+      --ink: #3b2240;
+      --mute: #7a6480;
+      --pri: #e8365d;
+      --pri2: #ff8a3d;
+      --ok: #1f9d6b;
+      --line: #f0d5df
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg1: #2a1530;
+        --bg2: #1d2340;
+        --card: #38203f;
+        --ink: #fff1f6;
+        --mute: #c7a9cf;
+        --line: #573363
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg1: #2a1530;
+      --bg2: #1d2340;
+      --card: #38203f;
+      --ink: #fff1f6;
+      --mute: #c7a9cf;
+      --line: #573363
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--bg1), var(--bg2));
+      background-color: var(--bg1)
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 40px
+    }
+
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      margin: 8px 0 4px
+    }
+
+    .sub {
+      text-align: center;
+      color: var(--mute);
+      margin: 0 0 18px
+    }
+
+    .gift {
+      font-size: 4rem;
+      text-align: center;
+      animation: bob 2s ease-in-out infinite
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-8px) rotate(6deg)
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px dashed var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: 0 8px 24px rgba(232, 54, 93, .12)
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px
+    }
+
+    input[type=text],
+    textarea {
+      width: 100%;
+      font: inherit;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: transparent;
+      color: var(--ink)
+    }
+
+    textarea {
+      min-height: 150px
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--pri)
+    }
+
+    button {
+      font: inherit;
+      font-weight: 800;
+      color: #fff;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 18px;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--pri), var(--pri2));
+      width: 100%;
+      margin-top: 10px
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--pri);
+      border: 2px solid var(--pri);
+      width: auto;
+      padding: 8px 14px;
+      font-size: .9rem
+    }
+
+    button:active {
+      transform: scale(.97)
+    }
+
+    .chk {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .chk input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--pri)
+    }
+
+    .kid {
+      margin-top: 8px
+    }
+
+    .err {
+      color: var(--pri);
+      font-weight: 700;
+      margin: 10px 0 0
+    }
+
+    .who {
+      color: var(--mute);
+      font-weight: 700;
+      margin: 0
+    }
+
+    .reveal {
+      margin: 10px 0 0;
+      padding: 20px;
+      border-radius: 18px;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--pri), var(--pri2));
+      color: #fff;
+      cursor: pointer;
+      user-select: none
+    }
+
+    .reveal small {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      opacity: .9
+    }
+
+    .pop {
+      animation: pop .5s cubic-bezier(.2, 1.6, .4, 1)
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.6);
+        opacity: 0
+      }
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--mute);
+      font-size: .85rem;
+      margin-top: 22px
+    }
+
+    .link {
+      background: none;
+      color: var(--mute);
+      width: auto;
+      font-weight: 600;
+      text-decoration: underline;
+      padding: 4px;
+      margin: 0
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="gift">🎁</div>
+    <h1>Amigo Secreto</h1>
+    <div id="app"></div>
+  </main>
+  <script>
+    function decode() {
+      try {
+        const h = location.hash.slice(1); if (!h) return null;
+        const o = JSON.parse(decodeURIComponent(escape(atob(h.replace(/-/g, '+').replace(/_/g, '/')))));
+        return (o && Array.isArray(o.n) && o.s) ? { names: o.n, seed: o.s } : null;
+      } catch (e) { return null; }
+    }
+    function encode(o) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    const STATE = decode();
+    window.addEventListener('hashchange', () => location.reload());
+    const app = document.getElementById('app');
+    const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
+    const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function hash(s) { let x = 2166136261; for (const c of s) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619) } return x >>> 0 }
+    function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+
+    // Sorteo determinístico: un solo ciclo, así nadie se saca a sí mismo.
+    function draw(names, seed) {
+      const list = [...names].sort((a, b) => norm(a).localeCompare(norm(b)));
+      const r = rng(hash(seed));
+      for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[list[i], list[j]] = [list[j], list[i]] }
+      const map = {};
+      list.forEach((n, i) => { map[norm(n)] = list[(i + 1) % list.length]; });
+      return map;
+    }
+
+    STATE ? viewDraw() : viewCreate();
+
+    function viewCreate() {
+      app.innerHTML = '';
+      app.append($('<p class="sub">Creá tu sorteo en 1 minuto y compartí el enlace por WhatsApp 📲</p>'));
+      const c = $(`<div class="card">
+    <label for="names">Participantes (uno por línea, incluí a los menores)</label>
+    <textarea id="names" placeholder="Cristina&#10;Melita&#10;Hanna&#10;Greivin"></textarea>
+    <div class="err" id="err"></div>
+    <button id="go">🎲 Crear sorteo y generar enlace</button>
+  </div><div id="out"></div>`);
+      app.append(c);
+      c.querySelector('#go').onclick = () => {
+        const err = c.querySelector('#err'), out = c.querySelector('#out');
+        err.textContent = ''; out.innerHTML = '';
+        const names = [...new Set(c.querySelector('#names').value.split('\n').map(x => x.trim()).filter(Boolean))];
+        if (new Set(names.map(norm)).size !== names.length) { err.textContent = 'Hay nombres repetidos.'; return; }
+        if (names.length < 3) { err.textContent = 'Se ocupan al menos 3 personas.'; return; }
+        const seed = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
+        const link = location.href.split('#')[0] + '#' + encode({ n: names, s: seed });
+        const card = $(`<div class="card pop"><p class="who">¡Listo! Este es el enlace de tu sorteo 🎉</p>
+      <input type="text" id="lnk" readonly>
+      <button id="cp">📋 Copiar enlace</button>
+      <button id="wa">💬 Enviar por WhatsApp</button>
+      <p class="sub" style="margin-top:12px">No cambies la lista después de compartirlo: cambiaría el sorteo.</p></div>`);
+        card.querySelector('#lnk').value = link;
+        card.querySelector('#cp').onclick = async () => {
+          try { await navigator.clipboard.writeText(link); card.querySelector('#cp').textContent = '✅ ¡Copiado!'; }
+          catch (e) { card.querySelector('#lnk').select(); }
+        };
+        card.querySelector('#wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('🎁 ¡Amigo secreto! Entrá, escribí tu nombre y descubrí a quién le toca:\n' + link), '_blank');
+        out.append(card);
+      };
+    }
+
+    function viewDraw() {
+      app.innerHTML = '';
+      const map = draw(STATE.names, STATE.seed);
+      app.append($('<p class="sub">Escribí tu nombre y descubrí a quién le toca tu regalo 🤫</p>'));
+      const c = $(`<div class="card">
+    <label for="me">¿Cómo te llamás?</label>
+    <input type="text" id="me" placeholder="Tu nombre" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="hasKid"> Tengo un niño o niña sin dispositivo 🧒</label>
+    <div id="kids" hidden>
+      <div class="kid"><input type="text" class="kidname" placeholder="Nombre del menor" autocomplete="off"></div>
+      <button class="ghost" id="more" type="button">+ Otro menor</button>
+    </div>
+    <div class="err" id="err"></div>
+    <button id="go">✨ Descubrir mi amigo secreto</button>
+  </div><div id="out"></div>`);
+      app.append(c);
+      const kids = c.querySelector('#kids');
+      c.querySelector('#hasKid').onchange = (e) => { kids.hidden = !e.target.checked; };
+      c.querySelector('#more').onclick = () => {
+        const d = $('<div class="kid"><input type="text" class="kidname" placeholder="Nombre del menor" autocomplete="off"></div>');
+        kids.insertBefore(d, c.querySelector('#more'));
+      };
+      c.querySelector('#go').onclick = () => {
+        const err = c.querySelector('#err'), out = c.querySelector('#out');
+        err.textContent = ''; out.innerHTML = '';
+        const asked = [c.querySelector('#me').value.trim()];
+        if (c.querySelector('#hasKid').checked) c.querySelectorAll('.kidname').forEach(i => { if (i.value.trim()) asked.push(i.value.trim()); });
+        if (!asked[0]) { err.textContent = 'Escribí tu nombre primero 🙂'; return; }
+        const missing = [];
+        asked.forEach((n, i) => {
+          const hit = map[norm(n)];
+          if (!hit) { missing.push(n); return; }
+          const owner = STATE.names.find(x => norm(x) === norm(n));
+          const card = $(`<div class="card pop"><p class="who">${i ? 'Amigo secreto de ' + esc(owner) : esc(owner) + ', tu amigo secreto es…'}</p>
+        <div class="reveal" role="button" tabindex="0">🎁<small>Tocá para ver / ocultar</small></div></div>`);
+          const box = card.querySelector('.reveal'); let shown = false;
+          box.onclick = () => {
+            shown = !shown;
+            box.innerHTML = shown ? '🎉 ' + esc(hit) + ' 🎉<small>Tocá para ocultar</small>' : '🎁<small>Tocá para ver / ocultar</small>';
+          };
+          out.append(card);
+        });
+        if (missing.length) err.textContent = 'No encontré a: ' + missing.join(', ') + '. Revisá cómo escribiste el nombre.';
+      };
+    }
+  </script>
+</body>
+
+</html>
