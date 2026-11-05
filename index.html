@@ -265,7 +265,7 @@
       try {
         const h = location.hash.slice(1); if (!h) return null;
         const o = JSON.parse(decodeURIComponent(escape(atob(h.replace(/-/g, '+').replace(/_/g, '/')))));
-        return (o && Array.isArray(o.n) && o.s) ? { names: o.n, seed: o.s } : null;
+        return (o && Array.isArray(o.n) && o.s) ? { names: o.n, seed: o.s, max: o.m || '', date: o.d || '', wishes: o.w || {} } : null;
       } catch (e) { return null; }
     }
     function encode(o) {
@@ -298,7 +298,12 @@
       app.append($('<p class="sub">Creá tu sorteo en 1 minuto y compartí el enlace por WhatsApp 📲</p>'));
       const c = $(`<div><div class="card">
     <label for="names">Participantes (uno por línea, incluí a los menores)</label>
-    <textarea id="names" placeholder="Cristina&#10;Hanna&#10;Melita&#10;Greivin"></textarea>
+    <textarea id="names" placeholder="Cristina | libros, café&#10;Hanna&#10;Melita | colores, stickers&#10;Greivin | audífonos"></textarea>
+    <p class="sub" style="text-align:left;margin:6px 0 0;font-size:.85rem">💡 Lista de deseos opcional: escribí el nombre, una barra | y lo que le gustaría recibir.</p>
+    <label for="max" style="margin-top:14px">💰 Monto máximo del regalo (opcional)</label>
+    <input type="text" id="max" placeholder="Ej: ₡10.000" autocomplete="off">
+    <label for="date" style="margin-top:14px">📅 Fecha del intercambio (opcional)</label>
+    <input type="date" id="date">
     <div class="err" id="err"></div>
     <button id="go">🎲 Crear sorteo y generar enlace</button>
   </div><div id="out"></div></div>`);
@@ -306,11 +311,20 @@
       c.querySelector('#go').onclick = () => {
         const err = c.querySelector('#err'), out = c.querySelector('#out');
         err.textContent = ''; out.innerHTML = '';
-        const names = [...new Set(c.querySelector('#names').value.split('\n').map(x => x.trim()).filter(Boolean))];
+        const wishes = {}, names = [];
+        c.querySelector('#names').value.split('\n').forEach(line => {
+          const i = line.indexOf('|');
+          const n = (i < 0 ? line : line.slice(0, i)).trim();
+          const w = i < 0 ? '' : line.slice(i + 1).trim();
+          if (!n) return;
+          if (!names.some(x => norm(x) === norm(n)) && w) wishes[n] = w;
+          names.push(n);
+        });
+        const max = c.querySelector('#max').value.trim(), date = c.querySelector('#date').value;
         if (new Set(names.map(norm)).size !== names.length) { err.textContent = 'Hay nombres repetidos.'; return; }
         if (names.length < 3) { err.textContent = 'Se ocupan al menos 3 personas.'; return; }
         const seed = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
-        const link = location.href.split('#')[0] + '#' + encode({ n: names, s: seed });
+        const link = location.href.split('#')[0] + '#' + encode({ n: names, s: seed, m: max, d: date, w: wishes });
         const card = $(`<div class="card pop"><p class="who">¡Listo! Este es el enlace de tu sorteo 🎉</p>
       <input type="text" id="lnk" readonly>
       <button id="cp">📋 Copiar enlace</button>
@@ -330,6 +344,13 @@
       app.innerHTML = '';
       const map = draw(STATE.names, STATE.seed);
       app.append($('<p class="sub">Escribí tu nombre y descubrí a quién le toca tu regalo 🤐</p>'));
+      if (STATE.max || STATE.date) {
+        let f = '';
+        if (STATE.date) { try { f = new Date(STATE.date + 'T12:00:00').toLocaleDateString('es-CR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { f = STATE.date; } }
+        app.append($('<div class="card" style="text-align:center;margin-top:0">' +
+          (STATE.max ? '<p style="margin:4px 0">💰 Monto máximo: <b>' + esc(STATE.max) + '</b></p>' : '') +
+          (f ? '<p style="margin:4px 0">📅 Intercambio: <b>' + esc(f) + '</b></p>' : '') + '</div>'));
+      }
       const c = $(`<div><div class="card">
     <label for="me">¿Cómo te llamás?</label>
     <input type="text" id="me" placeholder="Tu nombre" autocomplete="off">
@@ -364,7 +385,7 @@
           const box = card.querySelector('.reveal'); let shown = false;
           box.onclick = () => {
             shown = !shown;
-            box.innerHTML = shown ? '🎉 ' + esc(hit) + ' 🎉<small>Tocá para ocultar</small>' : '🎁<small>Tocá para ver / ocultar</small>';
+            box.innerHTML = shown ? '🎉 ' + esc(hit) + ' 🎉' + (STATE.wishes[hit] ? '<small>🎯 Le gustaría: ' + esc(STATE.wishes[hit]) + '</small>' : '') + '<small>Tocá para ocultar</small>' : '🎁<small>Tocá para ver / ocultar</small>';
           };
           out.append(card);
         });
