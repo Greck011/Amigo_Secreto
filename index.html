@@ -106,6 +106,8 @@
     }
 
     input[type=text],
+    input[type=date],
+    input[type=time],
     textarea {
       width: 100%;
       font: inherit;
@@ -257,7 +259,7 @@
     <div class="card donate">
       <p>☕ ¿Te gustó? ¡Apoyá este proyecto!</p>
       <p class="num">SINPE Móvil: 8699-1656</p>
-      <p class="sub" style="margin:4px 0 0">A nombre de Greivin · Gracias · GmsTecno </p>
+      <p class="sub" style="margin:4px 0 0">A nombre de Greivin Mora Solórzano · Gracias · GmsTecno </p>
     </div>
   </main>
   <script>
@@ -265,11 +267,14 @@
       try {
         const h = location.hash.slice(1); if (!h) return null;
         const o = JSON.parse(decodeURIComponent(escape(atob(h.replace(/-/g, '+').replace(/_/g, '/')))));
-        return (o && Array.isArray(o.n) && o.s) ? { names: o.n, seed: o.s, max: o.m || '', date: o.d || '', wishes: o.w || {} } : null;
+        return (o && Array.isArray(o.n) && o.s) ? { names: o.n, seed: o.s, max: o.m || '', date: o.d || '', place: o.l || '', time: o.t || '', wishes: o.w || {} } : null;
       } catch (e) { return null; }
     }
     function encode(o) {
       return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function fmtTime(t) {
+      try { return new Date('2000-01-01T' + t + ':00').toLocaleTimeString('es-CR', { hour: 'numeric', minute: '2-digit' }); } catch (e) { return t; }
     }
     const STATE = decode();
     window.addEventListener('hashchange', () => location.reload());
@@ -298,12 +303,16 @@
       app.append($('<p class="sub">Creá tu sorteo en 1 minuto y compartí el enlace por WhatsApp 📲</p>'));
       const c = $(`<div><div class="card">
     <label for="names">Participantes (uno por línea, incluí a los menores)</label>
-    <textarea id="names" placeholder="Cristina | libros, café&#10;Hanna | juguetes&#10;Melita | medias, stickers&#10;Greivin | audífonos"></textarea>
+    <textarea id="names" placeholder="Cristina | libros, café&#10;Hanna&#10;Melita | colores, stickers&#10;Greivin | audífonos"></textarea>
     <p class="sub" style="text-align:left;margin:6px 0 0;font-size:.85rem">💡 Lista de deseos opcional: escribí el nombre, una barra | y lo que le gustaría recibir.</p>
     <label for="max" style="margin-top:14px">💰 Monto máximo del regalo (opcional)</label>
     <input type="text" id="max" placeholder="Ej: ₡10.000" autocomplete="off">
     <label for="date" style="margin-top:14px">📅 Fecha del intercambio (opcional)</label>
     <input type="date" id="date">
+    <label for="time" style="margin-top:14px">🕒 Hora del intercambio (opcional)</label>
+    <input type="time" id="time">
+    <label for="place" style="margin-top:14px">📍 Lugar del evento (opcional)</label>
+    <input type="text" id="place" placeholder="Ej: Casa de Cristina, San Ramón" autocomplete="off">
     <div class="err" id="err"></div>
     <button id="go">🎲 Crear sorteo y generar enlace</button>
   </div><div id="out"></div></div>`);
@@ -320,11 +329,11 @@
           if (!names.some(x => norm(x) === norm(n)) && w) wishes[n] = w;
           names.push(n);
         });
-        const max = c.querySelector('#max').value.trim(), date = c.querySelector('#date').value;
+        const max = c.querySelector('#max').value.trim(), date = c.querySelector('#date').value, place = c.querySelector('#place').value.trim(), time = c.querySelector('#time').value;
         if (new Set(names.map(norm)).size !== names.length) { err.textContent = 'Hay nombres repetidos.'; return; }
         if (names.length < 3) { err.textContent = 'Se ocupan al menos 3 personas.'; return; }
         const seed = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
-        const link = location.href.split('#')[0] + '#' + encode({ n: names, s: seed, m: max, d: date, w: wishes });
+        const link = location.href.split('#')[0] + '#' + encode({ n: names, s: seed, m: max, d: date, l: place, t: time, w: wishes });
         const card = $(`<div class="card pop"><p class="who">¡Listo! Este es el enlace de tu sorteo 🎉</p>
       <input type="text" id="lnk" readonly>
       <button id="cp">📋 Copiar enlace</button>
@@ -344,12 +353,14 @@
       app.innerHTML = '';
       const map = draw(STATE.names, STATE.seed);
       app.append($('<p class="sub">Escribí tu nombre y descubrí a quién le toca tu regalo 🤐</p>'));
-      if (STATE.max || STATE.date) {
+      if (STATE.max || STATE.date || STATE.time || STATE.place) {
         let f = '';
         if (STATE.date) { try { f = new Date(STATE.date + 'T12:00:00').toLocaleDateString('es-CR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { f = STATE.date; } }
         app.append($('<div class="card" style="text-align:center;margin-top:0">' +
           (STATE.max ? '<p style="margin:4px 0">💰 Monto máximo: <b>' + esc(STATE.max) + '</b></p>' : '') +
-          (f ? '<p style="margin:4px 0">📅 Intercambio: <b>' + esc(f) + '</b></p>' : '') + '</div>'));
+          (f ? '<p style="margin:4px 0">📅 Intercambio: <b>' + esc(f) + '</b></p>' : '') +
+          (STATE.time ? '<p style="margin:4px 0">🕒 Hora: <b>' + esc(fmtTime(STATE.time)) + '</b></p>' : '') +
+          (STATE.place ? '<p style="margin:4px 0">📍 Lugar: <b>' + esc(STATE.place) + '</b> · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(STATE.place) + '" target="_blank" rel="noopener" style="color:var(--pri);font-weight:700">Ver mapa</a></p>' : '') + '</div>'));
       }
       const c = $(`<div><div class="card">
     <label for="me">¿Cómo te llamás?</label>
