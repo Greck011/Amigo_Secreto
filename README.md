@@ -58,7 +58,6 @@ Para agregar un icono, en el `<head>` de `index.html`:
 ## 🛣️ Ideas a futuro
 
 - Versión con backend (por ejemplo Java + Spring Boot + MySQL) para que el sorteo se resuelva en el servidor y sea realmente secreto.
-- Monto máximo del regalo y fecha del intercambio.
 - Lista de deseos por participante.
 - Reglas de exclusión (parejas, familiares).
 
